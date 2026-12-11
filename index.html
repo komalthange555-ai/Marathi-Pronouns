@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marathi pronouns: two speaking activities</title>
+<meta name="claude:search" content="Interactive flashcard-style page for an online Marathi lesson on pronouns (सर्वनाम). Two speaking activities for an adult English-speaking learner: a sales-call pitch (we/you forms) and a whose-is-it object game (my/your/his/her). Teacher shares screen and reveals answers one at a time.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#ffffff;--ink:#1c2a39;--mute:#5b6b7b;--line:#d9dfe6;--accent:#0f6e63;--hi:#b86e00;--hibg:#fff1d6;--tab:#e6ebf0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b22;--card:#1d2731;--ink:#e8edf2;--mute:#9fb0c0;--line:#33424f;--accent:#4fc3b3;--hi:#ffc766;--hibg:#3a2f14;--tab:#26323d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141b22;--card:#1d2731;--ink:#e8edf2;--mute:#9fb0c0;--line:#33424f;--accent:#4fc3b3;--hi:#ffc766;--hibg:#3a2f14;--tab:#26323d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Devanagari","Nirmala UI","Mangal",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.opts{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 14px;font-size:.95rem}
+.opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--tab);color:var(--ink);padding:8px 12px;border-radius:8px;font:inherit;font-size:.92rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tab:focus-visible,button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.how{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:.95rem}
+.how b{display:block;margin-bottom:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+.emoji{font-size:3.4rem;line-height:1}
+.prompt{font-size:1.25rem;font-weight:600}
+.pill{display:inline-block;background:var(--hibg);color:var(--hi);border-radius:999px;padding:4px 14px;font-size:1.3rem;font-weight:700}
+.say{color:var(--mute);font-size:.95rem}
+.ans{display:none;flex-direction:column;gap:6px;align-items:center;border-top:1px dashed var(--line);padding-top:14px;width:100%}
+.ans.on{display:flex}
+.mr{font-size:1.7rem;font-weight:700}
+.mr mark{background:var(--hibg);color:var(--hi);padding:0 4px;border-radius:4px}
+.tr{font-size:1.05rem;color:var(--accent)}
+.en{color:var(--mute)}
+.note{font-size:.92rem;color:var(--mute);max-width:46ch}
+.hide-tr .tr,.hide-en .en{display:none}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+button.b{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:8px;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.count{color:var(--mute);font-size:.9rem}
+.script{text-align:left;width:100%;display:grid;gap:10px}
+.script div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.script .mr{font-size:1.3rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Marathi pronouns: two speaking activities</h1>
+<p class="sub">Share your screen. She says it aloud first, then you reveal the answer.</p>
+
+<div class="opts">
+<label><input type="checkbox" id="tr" checked> Show transliteration</label>
+<label><input type="checkbox" id="en" checked> Show English</label>
+</div>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="how" id="how"></div>
+<div id="stage"></div>
+</main>
+
+<script>
+var H=function(a,b){return '<mark>'+a+'</mark>'+b};
+var decks=[
+{id:'a1',name:'1A. आम्ही or आपण?',kind:'say',
+ how:'<b>Activity 1, step 1 (5 min)</b>Read the English situation. She decides: <i>we without you</i> (आम्ही) or <i>we with you</i> (आपण), then says the full sentence after you.',
+ items:[
+ {p:'Our company ships in two days. (We, not including the client)',pill:'आम्ही or आपण?',mr:H('आम्ही',' दोन दिवसांत माल पाठवतो.'),tr:'āmhī don divasāt māl pāṭhavato.',en:'We ship the goods in two days.',n:'Company “we”, the listener is not part of it.'},
+ {p:'Let’s decide together. (We, including the client)',pill:'आम्ही or आपण?',mr:H('आपण',' मिळून ठरवूया.'),tr:'āpaṇ miḷūn ṭharavūyā.',en:'Let’s decide together.',n:'Closing language: आपण brings the client in.'},
+ {p:'We’ll send you the offer.',pill:'आम्ही or आपण?',mr:H('आम्ही',' तुम्हाला ऑफर पाठवतो.'),tr:'āmhī tumhālā ofar pāṭhavato.',en:'We’ll send you the offer.',n:'Bonus: तुम्हाला = to you (formal).'},
+ {p:'Shall we meet next week? (you and I)',pill:'आम्ही or आपण?',mr:H('आपण',' पुढच्या आठवड्यात भेटूया का?'),tr:'āpaṇ puḍhchyā āṭhavaḍyāt bheṭūyā kā?',en:'Shall we meet next week?',n:'Inviting someone = आपण.'},
+ {p:'We offer a ten percent discount.',pill:'आम्ही or आपण?',mr:H('आम्ही',' दहा टक्के सूट देतो.'),tr:'āmhī daha ṭakke sūṭ deto.',en:'We give a ten percent discount.',n:'The company speaking = आम्ही.'},
+ {p:'You and I are on the same team.',pill:'आम्ही or आपण?',mr:H('आपण',' दोघे एकाच टीममध्ये आहोत.'),tr:'āpaṇ doghe ekāch ṭīmmadhye āhot.',en:'The two of us are on the same team.',n:'Rapport-building = आपण.'}
+ ]},
+{id:'a2',name:'1B. तू or तुम्ही?',kind:'say',
+ how:'<b>Activity 1, step 2 (3 min)</b>Who is she talking to? She picks तू (informal) or तुम्ही (formal / plural) and says the greeting.',
+ items:[
+ {p:'A new client',pill:'तू or तुम्ही?',mr:H('तुम्ही',' कसे आहात?'),tr:'tumhī kase āhāt?',en:'How are you?',n:'Formal.'},
+ {p:'A close friend (a woman)',pill:'तू or तुम्ही?',mr:H('तू',' कशी आहेस?'),tr:'tū kashī āhes?',en:'How are you?',n:'Informal. The verb changes too: आहेस.'},
+ {p:'Her manager',pill:'तू or तुम्ही?',mr:H('तुम्ही',' कॉफी घेणार का?'),tr:'tumhī kofī gheṇār kā?',en:'Will you have coffee?',n:'Formal.'},
+ {p:'A younger cousin',pill:'तू or तुम्ही?',mr:H('तू',' कुठे आहेस?'),tr:'tū kuṭhe āhes?',en:'Where are you?',n:'Informal.'},
+ {p:'Three clients on a video call',pill:'तू or तुम्ही?',mr:H('तुम्ही',' सगळे कसे आहात?'),tr:'tumhī sagaḷe kase āhāt?',en:'How are you all?',n:'तुम्ही is also the plural “you”.'}
+ ]},
+{id:'a3',name:'1C. Pitch call',kind:'script',
+ how:'<b>Activity 1, step 3 (8 min)</b>She is the salesperson, you are the client. Goal: use at least 4 different pronouns in a 2-minute pitch. Then swap roles.',
+ items:[
+ {mr:'मी तुमची मदत करू शकते.',tr:'mī tumchī madat karū shakte.',en:'I can help you.'},
+ {mr:'आम्ही तुम्हाला डेमो देतो.',tr:'āmhī tumhālā ḍemo deto.',en:'We’ll give you a demo.'},
+ {mr:'तुमचा काय विचार आहे?',tr:'tumchā kāy vichār āhe?',en:'What do you think?'},
+ {mr:'आपण पुढच्या आठवड्यात भेटूया का?',tr:'āpaṇ puḍhchyā āṭhavaḍyāt bheṭūyā kā?',en:'Shall we meet next week?'}
+ ]},
+{id:'b1',name:'2A. Whose is it?',kind:'say',
+ how:'<b>Activity 2, steps 1–2 (9 min)</b>Show the object and the owner. She says “This is ___’s ___.” After 2–3 cards, ask: <i>what changed, and why?</i> (The ending follows the <u>thing</u>, not the owner.)',
+ items:[
+ {e:'📱',p:'Phone (फोन)',pill:'Owner: मी (I)',mr:'हा '+'<mark>माझा</mark>'+' फोन आहे.',tr:'hā mājhā phon āhe.',en:'This is my phone.',n:'फोन is masculine: हा … माझा.'},
+ {e:'👜',p:'Bag (बॅग)',pill:'Owner: तू (you)',mr:'ही <mark>तुझी</mark> बॅग आहे.',tr:'hī tujhī bag āhe.',en:'This is your bag.',n:'बॅग is feminine: ही … तुझी.'},
+ {e:'🖊️',p:'Pen (पेन)',pill:'Owner: तो (he)',mr:'हे <mark>त्याचे</mark> पेन आहे.',tr:'he tyāche pen āhe.',en:'This is his pen.',n:'पेन is neuter: हे … त्याचे.'},
+ {e:'📓',p:'Notebook (वही)',pill:'Owner: ती (she)',mr:'ही <mark>तिची</mark> वही आहे.',tr:'hī tichī vahī āhe.',en:'This is her notebook.',n:'वही is feminine: ही … तिची.'},
+ {e:'💻',p:'Laptop (लॅपटॉप)',pill:'Owner: तुम्ही (you, formal)',mr:'हा <mark>तुमचा</mark> लॅपटॉप आहे.',tr:'hā tumchā laptop āhe.',en:'This is your laptop.',n:'लॅपटॉप is masculine: हा … तुमचा.'},
+ {e:'🏠',p:'House (घर)',pill:'Owner: आम्ही (we)',mr:'हे <mark>आमचे</mark> घर आहे.',tr:'he āmche ghar āhe.',en:'This is our house.',n:'घर is neuter: हे … आमचे.'},
+ {e:'🪪',p:'Card (कार्ड)',pill:'Owner: ते (they)',mr:'हे <mark>त्यांचे</mark> कार्ड आहे.',tr:'he tyānche kārḍ āhe.',en:'This is their card.',n:'कार्ड is neuter: हे … त्यांचे.'}
+ ]},
+{id:'b2',name:'2B. Likes: मला…',kind:'say',
+ how:'<b>Activity 2, step 4 (5 min)</b>Show who and what. She says the sentence, then asks you a real question using the same pattern. Literally: “To me, tea is pleasing.”',
+ items:[
+ {e:'☕',p:'Tea (चहा)',pill:'Who: मी (I)',mr:'<mark>मला</mark> चहा आवडतो.',tr:'malā chahā āvaḍto.',en:'I like tea.',n:'चहा is masculine, so the verb is आवडतो.'},
+ {e:'🥤',p:'Coffee (कॉफी)',pill:'Who: तू (you), a question',mr:'<mark>तुला</mark> कॉफी आवडते का?',tr:'tulā kofī āvaḍte kā?',en:'Do you like coffee?',n:'कॉफी is feminine: आवडते.'},
+ {e:'🎬',p:'Movies (सिनेमा)',pill:'Who: तो (he)',mr:'<mark>त्याला</mark> सिनेमा आवडतो.',tr:'tyālā sinemā āvaḍto.',en:'He likes movies.',n:'The verb follows the thing liked.'},
+ {e:'📖',p:'This book (हे पुस्तक)',pill:'Who: ती (she)',mr:'<mark>तिला</mark> हे पुस्तक आवडते.',tr:'tilā he pustak āvaḍte.',en:'She likes this book.',n:'Same pattern as the sentence in your guide.'}
+ ]}
+];
+
+var cur=0,i=0,shown=false;
+var tabs=document.getElementById('tabs'),how=document.getElementById('how'),stage=document.getElementById('stage');
+decks.forEach(function(d,k){var b=document.createElement('button');b.className='tab';b.setAttribute('role','tab');b.textContent=d.name;b.onclick=function(){cur=k;i=0;shown=false;render()};tabs.appendChild(b)});
+function toggles(){document.body.classList.toggle('hide-tr',!document.getElementById('tr').checked);document.body.classList.toggle('hide-en',!document.getElementById('en').checked)}
+document.getElementById('tr').onchange=toggles;document.getElementById('en').onchange=toggles;
+function render(){
+ var d=decks[cur];
+ Array.prototype.forEach.call(tabs.children,function(t,k){t.setAttribute('aria-selected',k===cur)});
+ how.innerHTML=d.how;
+ if(d.kind==='script'){
+  stage.innerHTML='<div class="card"><div class="say">Keep these on screen as scaffolding</div><div class="script">'+d.items.map(function(x){return '<div><div class="mr">'+x.mr+'</div><div class="tr">'+x.tr+'</div><div class="en">'+x.en+'</div></div>'}).join('')+'</div></div>';
+  return;
+ }
+ var x=d.items[i];
+ stage.innerHTML='<div class="card">'+(x.e?'<div class="emoji" aria-hidden="true">'+x.e+'</div>':'')+'<div class="prompt">'+x.p+'</div><div class="pill">'+x.pill+'</div><div class="say">Say it aloud in Marathi</div>'+
+ '<div class="ans'+(shown?' on':'')+'"><div class="mr">'+x.mr+'</div><div class="tr">'+x.tr+'</div><div class="en">'+x.en+'</div><div class="note">'+x.n+'</div></div></div>'+
+ '<div class="nav"><button class="b" id="pv">Back</button><span class="count">'+(i+1)+' of '+d.items.length+'</span><button class="b main" id="rv">'+(shown?'Next':'Show answer')+'</button></div>';
+ document.getElementById('pv').onclick=function(){if(i>0){i--;shown=false;render()}};
+ document.getElementById('rv').onclick=function(){if(!shown){shown=true;render()}else if(i<d.items.length-1){i++;shown=false;render()}};
+}
+toggles();render();
+</script>
+</body>
+</html>
